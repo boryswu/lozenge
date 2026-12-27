@@ -22,5 +22,5 @@ nav:
   - 首页: index.md
   - 编程:
       - Python: coding/pycode.md
-  - Embed: compiler-link.md
+  - Embed: embed/compiler-link.md
 
