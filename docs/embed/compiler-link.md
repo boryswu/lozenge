@@ -13,7 +13,7 @@
 
 ### 2. 主流编译器
 
-![](assets/img/clanggcc.jpg)
+![](./assets/img/clanggcc.jpg)
 
 #### GCC（GNU Compiler Collection）
 
