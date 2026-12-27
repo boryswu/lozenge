@@ -8,7 +8,7 @@ pip 是 Python 包管理工具，该工具提供了对Python 包的查找、下�
 
 `sudo pip install future`
 
-[test-nonsense-word ](/assets/pdf/test-nonsense-word.pdf)
+[test-nonsense-word ](assets/pdf/test-nonsense-word.pdf)
 
 
 ### Windows 推荐写法（重点，规避PATH报错）
