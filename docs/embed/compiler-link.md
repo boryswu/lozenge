@@ -13,6 +13,8 @@
 
 ### 2. 主流编译器
 
+![](/assets/img/clanggcc.jpg)
+
 #### GCC（GNU Compiler Collection）
 
 - 支持语言：C / C++ / Obj-C / Fortran / Ada / Go / D

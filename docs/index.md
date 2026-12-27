@@ -1,6 +1,6 @@
-# Welcome to Borys's Study Notes --Lozenge
+# Welcome to Borys Study Notes --Lozenge
 
-This is where I keep my  notes for 
+This is where I keep my  notes  
 
 ## Notes
 - [Python Notes](coding/pycode.md)
