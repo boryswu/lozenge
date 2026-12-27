@@ -1,1 +1,9 @@
-site_name: My Docs
+site_name: Lozenge
+theme:
+  name: readthedocs
+
+nav:
+  - 首页: index.md
+  - 编程:
+      - Python: coding/pycode.md
+
