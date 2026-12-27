@@ -8,6 +8,8 @@ pip 是 Python 包管理工具，该工具提供了对Python 包的查找、下�
 
 `sudo pip install future`
 
+<iframe src="/assets/pdf/test-nonsense-word.pdf" width="100%" height="650"></iframe>
+
 ### Windows 推荐写法（重点，规避PATH报错）
 Windows 经常出现直接敲 `pip` 提示找不到命令，优先使用 `py -m pip`，
 
