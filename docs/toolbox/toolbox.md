@@ -54,3 +54,30 @@ alt+ -      protocype:
 把最小化的project window窗口拖到source insight最右端滑块处，调整位置 当出现箭头所指的方框的时候，释放按钮，即可成功把project window嵌入到窗口中。
 ![](../assets/img/ssprowindow.jpg)
 ![](../assets/img/ssprowindow1.jpg)
+
+## III. VNC远程控制的使用
+
+### 服务器端
+
+1:安装VNCserver  
+2:打开option，选择认证方式是:VNC password
+
+![](../assets/img/vnc_pass.jpg)
+![](../assets/img/vnc_pass1.jpg)
+
+### 客户端
+
+- 1:安装VNCView,
+- 2:输入VNCserver的IP地址，点击回车
+- 3:输入VNC password之后，就可以连接上了
+
+### 外网Internet链接
+
+通过外网IP来连接本地机器
+将无线路由器ip端口映射到运行VNCserver的私有ip地址上
+
+### 安卓客户端与电脑端的注册码
+
+注册码是:77NVU-D9G5T-79ESS-V9Y6X-JMVGA
+
+RealVNC-Viewer_4.8.0.52006_apk
