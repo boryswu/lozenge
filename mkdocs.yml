@@ -23,4 +23,5 @@ nav:
   - 编程:
       - Python: coding/pycode.md
   - Embed: embed/compiler-link.md
+  - ToolBox: toolbox/toolbox.md
 
