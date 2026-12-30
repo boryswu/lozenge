@@ -153,6 +153,51 @@
 2. `.o` 目标文件只有函数和数据的二进制机器码，没有最终内存地址，必须由链接器完成地址重定位。
 3. 库分两类：静态库`.a`在链接时直接打包进可执行文件；动态库`.so`在程序运行时才加载。
 
+### 1. 全链路总览
+
+Plaintext
+
+```
+*.c / *.h
+  │  ① 预处理 (gcc -E)         → *.i
+  ▼
+*.i
+  │  ② 编译 (gcc -S)           → *.s
+  ▼
+*.s
+  │  ③ 汇编 (gcc -c)           → *.o
+  ▼
+*.o (+ 静态/动态库)
+  │  ④ 链接 (ld / gcc 自动调用)  → 可执行文件 (ELF / PE)
+  ▼
+运行前：装载器 (OS Loader / ld.so) 映射内存并启动执行
+```
+
+| **阶段**   | **命令/组件**             | **输入 → 输出**         | **核心职责与备注**                                           |
+| ---------- | ------------------------- | ----------------------- | ------------------------------------------------------------ |
+| **预处理** | `gcc -E`                  | `*.c` → `*.i`           | 文本级处理：展开 `#include`、替换/展开 `#define` 宏、处理条件编译（`#if`、`#ifdef` 等）及简单宏算术。 |
+| **编译**   | `gcc -S`                  | `*.i` → `*.s`           | 词法/语法/语义分析、优化并生成目标架构汇编。                 |
+| **汇编**   | `gcc -c`                  | `*.s` → `*.o`           | 将汇编助记符翻译为机器码目标文件，保留符号表与重定位信息。   |
+| **链接**   | `ld`（通常由 `gcc` 调用） | `*.o` + 库 → 可执行文件 | 合并段、解析跨文件符号引用、在库中补齐未解析符号、分配地址与重定位。 |
+| **装载**   | OS Loader / `ld.so`       | 磁盘镜像 → 内存布局     | 映射代码/数据段、处理动态链接/重定位、建立栈并跳转到入口点（非静态编译阶段）。 |
+
+
+
+### 2. 汇编语法对比（AT&T vs Intel）
+
+Linux 下 GCC与 `objdump` 默认输出 **AT&T** 格式；切换 **Intel** 格式可显式指定：
+
+- 编译输出：`gcc -S -masm=intel foo.c -o foo.s`
+- 反汇编：`objdump -d -M intel foo.o`
+
+| **维度**       | **AT&T（GNU 默认）**                    | **Intel**                            |
+| -------------- | --------------------------------------- | ------------------------------------ |
+| **操作数顺序** | `指令 源, 目的`（如 `movl %eax, %ebx`） | `指令 目的, 源`（如 `mov ebx, eax`） |
+| **寄存器前缀** | `%`（如 `%rax`、`%rsp`）                | 无（如 `rax`、`rsp`）                |
+| **立即数前缀** | `$`（如 `$0x10`）                       | 无（如 `0x10`、`16`）                |
+| **内存寻址**   | `disp(base, index, scale)`              | `[base + index*scale + disp]`        |
+| **位宽标注**   | 常见后缀 `b` / `w` / `l` / `q`          | 常见 `BYTE/WORD/DWORD/QWORD PTR`     |
+
 ------
 
 ## IV. 构建系统build system
@@ -305,3 +350,83 @@ bin 是**纯二进制镜像文件**，内容和写入 Flash 的原始数据完�
 
 - `.axf` / `.elf` 是编译链接的**原始产物**，包含代码、数据、符号表、调试信息、行号映射等完整信息，用于调试、反汇编、固件提取。
 - hex 和 bin 都是从 axf/elf 中提取出的**纯固件镜像**，去掉了调试和符号信息，只保留可执行的机器码和数据，用于量产烧录。
+
+
+
+
+
+## VI.  C/C++ 构建系统速查
+
+### 体系总览与演进
+
+| **体系**             | **核心定位**         | **典型输入**                   | **中间/派生产物**                                  | **底层执行器**         |
+| -------------------- | -------------------- | ------------------------------ | -------------------------------------------------- | ---------------------- |
+| **Kconfig / Kbuild** | 内核与固件强裁剪     | `Kconfig`、`.config`、`Kbuild` | `auto.conf`、`autoconf.h`、`Makefile`              | `make` + `gcc`/`ld`    |
+| **Autotools**        | 传统 GNU 跨机器打包  | `configure.ac`、`Makefile.am`  | `configure`、`Makefile.in`、`Makefile`、`config.h` | `make`                 |
+| **CMake**            | 跨平台/多 IDE 元构建 | `CMakeLists.txt`               | `Makefile` / `Ninja` / IDE 工程                    | `make` / `ninja` / IDE |
+
+> 边界提醒：三者通常是独立体系，不要把 Kconfig 直接串进 Autotools/CMake 的自动生成链；若在 SDK/CMake 中复用 Kconfig，通常由外部脚本把 `.config` 转成头文件后再接入。
+
+### 1. Kconfig / Kbuild 体系（内核与固件开关派）
+
+- **演进背景**：2000s 起内核选项动辄上万，把“选开关（`.config`）”与“挑文件编译（`Makefile`/`Kbuild`）”拆分。
+
+- **5 步流程**：
+
+  1. **定义选项（`Kconfig`）**：静态规则，日常切板子一般不改。
+  2. **选配置（`.config`）**：通过 `make defconfig`、`make menuconfig`、`make olddefconfig` 生成 `CONFIG_*`。
+  3. **同步派生文件**：生成 `auto.conf`（供 `Makefile`/Kbuild 读取）与 `autoconf.h`（供 C 源码 `#include`）。
+
+  ![](../assets/img/autoconf.jpg)
+
+  1. **按配置编代码**：顶层 `Makefile` 引入 `auto.conf`，递归子目录 `Kbuild`/`Makefile`，按 `obj-$(CONFIG_FOO) += foo.o` 挑文件与打宏。
+  2. **链接与封装**：`.o`/`.a` → 链接镜像（如 `vmlinux`）→ 按需压缩或封装（如 `zImage`/`uImage`）。
+
+- **Kconfig 语法要点**：
+
+  - `menuconfig` 是 `Makefile` target，读取 `Kconfig` 生成菜单，结果落入 `.config`。
+  - **基础条目**：`config <SYM>`（`bool`/`tristate`/`int`/`hex`/`string`）、`default <EXPR>`、`help`（标准 Linux 用 `help`；`help_cht`/`help_chs` 多为 SDK 扩展）。
+  - **分组与条件**：`choice ... endchoice`、`menu ... endmenu`、`if ... endif`、`comment "<TEXT>"`。
+  - **依赖与引入**：`depends on <EXPR>`（驱动开关优先）、`select <SYM>`（反向强拉，不检目标 `depends on`，易出隐蔽依赖/循环）、`source "<PATH>"`（优先相对路径或显式导出变量）。
+
+### 2. Autotools 体系（GNU 打包派）
+
+- **演进背景**：1976 年 `make` + `Makefile` 起步；1990s Unix 厂商环境差异大，用 M4 宏展开生成可移植 `configure` 与 `Makefile`。
+- **最小工程结构**：源码（如 `hello.c`）、`configure.ac`、`Makefile.am`。
+- **生成与构建链路**：
+  - 一键重生成：`autoreconf --verbose --install --force`（常用 `autoreconf -vif`）。
+  - 分步链路：`autoscan` → `aclocal`（`aclocal.m4`）→ `autoheader`（`config.h.in`）→ `autoconf`（`configure`）→ `automake --add-missing`（`Makefile.in`）→ `./configure`（`Makefile`、`config.h`）→ `make`。
+- **GNU Make 常用 Target**：
+
+| **类别** | **Target**                            | **说明**                                                     |
+| -------- | ------------------------------------- | ------------------------------------------------------------ |
+| **构建** | `make all`                            | 默认目标，构建程序、库与文档。                               |
+| **测试** | `make check` / `make installcheck`    | 运行构建树测试 / 验证已安装产物。                            |
+| **安装** | `make install` / `make install-strip` | 安装（可配 `DESTDIR=...`）；`install-strip` 去符号，排障建议保留。 |
+| **卸载** | `make uninstall`                      | 需在原构建树执行，部分项目未实现。                           |
+| **清理** | `make clean`                          | 清中间/目标文件，保留配置。                                  |
+|          | `make distclean`                      | 额外清 `./configure` 等配置产物。                            |
+|          | `make maintainer-clean`               | 连同生成的模板/脚本一起清，需能重跑 `autoreconf`。           |
+| **打包** | `make dist`                           | 生成发布归档包（常配 `make distcheck` 做隔离校验）。         |
+
+### 3. CMake 体系（现代跨平台派）
+
+- **演进背景**：2000s–2010s 跨平台、多 IDE、多编译器场景下替代手写 `Makefile`/Autotools 的元构建层。
+
+- **构建方式**：
+
+  - **外部编译（推荐）**：`cmake -S . -B build`（源码与产物隔离，便于多配置并行与 `rm -rf build` 清理；`CMakeFiles/`、`CMakeCache.txt`、`cmake_install.cmake` 落在构建目录）。
+  - **内部编译（仅临时测试）**：`cmake .`（产物混入源码，易污染仓库）。
+
+  ![](../assets/img/cmake.jpg)
+
+- **常用命令**：
+
+  - `cmake --build build --parallel`
+  - `cmake --build build --verbose`
+
+- **基础语法**：
+
+  - `cmake_minimum_required(VERSION 3.20)`（避免过时 `2.8` 策略警告）
+  - `project(Demo1 LANGUAGES C CXX VERSION 0.1.0)`
+  - 注释：`#` 单行、`#[[ ... ]]` 块注释。
