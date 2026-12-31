@@ -151,9 +151,11 @@ Windows 凭据管理是这样一个过程：操作系统从服务或用户接收
 
 ## windows分区
 ![](../assets/img/win-partation.jpg)
-![](../assets/img/win-partatio2.jpg)
+![](../assets/img/win-partatio1.jpg)
+![](../assets/img/win-partation2.jpg)
 ![](../assets/img/win-partation3.jpg)
-![](../assets/img/win-partation1.jpg)
+![](../assets/img/win-partation4.jpg)
+![](../assets/img/win-partation5.jpg)
 
 
 ▶ Primary partition
