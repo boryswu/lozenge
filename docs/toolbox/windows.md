@@ -53,7 +53,7 @@ windows/system32/oobe/BypassNRO
 TPM (受信任的平台模块) 可用于提高电脑的安全性。  它可由 BitLocker 驱动器加密、Windows Hello 等服务用于安全地创建和存储加密密钥，以及确认设备上的操作系统和固件符合要求，并且未被篡改。
 
 通常，它是母板上单独的芯片，但 TPM 2.0 标准允许 Intel 或 AMD 等制造商将 TPM 功能构建到芯片组中，而无需单独的芯片。
-![](../assets/img/wintpm.jpg)
+![](../assets/img/win-tpm.jpg)
 
 ### 如何查看电脑是否已有 TPM？
 
@@ -151,7 +151,7 @@ Windows 凭据管理是这样一个过程：操作系统从服务或用户接收
 
 ## windows分区
 ![](../assets/img/win-partation.jpg)
-![](../assets/img/win-partatio1.jpg)
+![](../assets/img/win-partation1.jpg)
 ![](../assets/img/win-partation2.jpg)
 ![](../assets/img/win-partation3.jpg)
 ![](../assets/img/win-partation4.jpg)
