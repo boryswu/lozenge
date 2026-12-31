@@ -147,6 +147,8 @@
 | 汇编 Assembly        | `.s` 文件                   | 将汇编指令翻译成机器码，生成可重定位目标文件                 | `.o` 二进制目标文件        | `gcc -c test.s -o test.o` | as（GNU 汇编器）    |
 | 链接 Linking         | 多个`.o` + 库文件`.a`/`.so` | 合并段、解析符号、重定位内存地址、绑定库函数                 | 可执行文件（ELF/EXE 等）   | `gcc test.o -o test`      | ld（GNU 链接器）    |
 
+
+
 补充说明：
 
 1. 日常使用的 `gcc test.c -o test` 是一次性走完四步，内部自动调用 `cpp → cc1 → as → ld` 全套工具链。
@@ -199,6 +201,8 @@ Linux 下 GCC与 `objdump` 默认输出 **AT&T** 格式；切换 **Intel** 格�
 | **位宽标注**   | 常见后缀 `b` / `w` / `l` / `q`          | 常见 `BYTE/WORD/DWORD/QWORD PTR`     |
 
 ------
+
+
 
 ## IV. 构建系统build system
 
@@ -255,16 +259,16 @@ fromelf -c 源文件.axf
 - hex 文件：工程选项 → `Output` 标签页 → 勾选 `Create HEX File`，编译后自动生成
 - bin 文件：工程选项 → `User` 标签页 → 在 `After Build` 中添加上面的 fromelf 命令，编译完成后自动执行生成
 
-> 补充：GCC 工具链用 `arm-none-eabi-objcopy` 完成同样的转换：
->
-> ```
-> # 生成bin
-> arm-none-eabi-objcopy -O binary firmware.elf firmware.bin
-> # 生成hex
-> arm-none-eabi-objcopy -O ihex firmware.elf firmware.hex
-> ```
+GCC 工具链用 `arm-none-eabi-objcopy` 完成同样的转换：
 
-------
+ ```
+ # 生成bin
+ arm-none-eabi-objcopy -O binary firmware.elf firmware.bin
+ # 生成hex
+ arm-none-eabi-objcopy -O ihex firmware.elf firmware.hex
+ ```
+
+
 
 ### 2. Intel HEX 文件格式
 
@@ -293,6 +297,7 @@ hex 是**带地址信息的 ASCII 文本格式**，可以直接用记事本打�
 | 0x03   | 开始段地址记录：指定程序启动的段地址       |
 | 0x04   | 扩展线性地址记录：提供 32 位地址的高 16 位 |
 | 0x05   | 开始线性地址记录：指定 32 位的程序启动地址 |
+
 
 #### 2.3.  STM32 下的实际对应
 
@@ -437,12 +442,12 @@ bin 是**纯二进制镜像文件**，内容和写入 Flash 的原始数据完�
 
 ## VII. GDB调试
 
-  ### 1. 编译期调试与 Sanitizer
+### 1. 编译期调试与 Sanitizer
 
   * **基础调试符号**：`gcc -g -O0 -Wall -Wextra prog.c -o prog`（`-g` 生成调试信息，`-O0` 关闭优化以防变量被优化掉或单步乱跳）。
   * **现代快速内存/UB 检测**：`gcc -g -O1 -fsanitize=address,undefined prog.c -o prog`（相比 Valgrind 开销更小，适合日常开发快速定位越界、UAF 和未定义行为）。
 
-  ### 2. GDB 核心命令
+### 2. GDB 核心命令
 
   * **启动**：`gdb -q ./prog`（`-q` 隐藏版权与启动说明）
   * **加载/运行**：`file ./prog`、`run [args]`、`kill`
@@ -452,14 +457,14 @@ bin 是**纯二进制镜像文件**，内容和写入 Flash 的原始数据完�
   * **历史值与连续打印**：`$1`、`$2`、`$`（上一条值）、`$$`（倒数第二条值）、`print *arr@10`（连续查看 10 个元素）
   * **命令钩子与 Shell**：`command 1`（命中断点后自动执行）、`shell ls -la`、`help breakpoint`
 
-  ### 3. 静态分析与断言
+### 3. 静态分析与断言
 
   * **cxref**：生成 C 源码交叉引用文档。
   * **cflow**：生成函数调用树（`cflow main.c`）。
   * **splint**：静态检查隐患（`splint -strict debug0.c`）。
   * **assert.h**：运行时契约检查（`assert(ptr != NULL)`；发布版定义 `NDEBUG` 可禁用）。
 
-  ### 4. 性能剖析（gprof）
+### 4. 性能剖析（gprof）
 
   编译与链接都必须带 `-pg`：
 
@@ -471,7 +476,7 @@ bin 是**纯二进制镜像文件**，内容和写入 Flash 的原始数据完�
 
   常用过滤参数：`-b`（精简说明）、`-a`（忽略 `static` 函数）、`-p`（仅 flat profile）、`-P`（去掉 flat profile）、`-q`（仅 call graph）、`-Q`（去掉 call graph）。
 
-  ### 5. 内存检测（Valgrind）
+### 5. 内存检测（Valgrind）
 
   Bash
 
@@ -481,7 +486,7 @@ bin 是**纯二进制镜像文件**，内容和写入 Flash 的原始数据完�
 
   相比基础的 `--leak-check=yes`，`full` 能更完整地定位泄露来源与越界读写。
 
-  ### 6. 运行栈回溯与地址反查（backtrace + addr2line）
+### 6. 运行栈回溯与地址反查（backtrace + addr2line）
 
   - **程序内打印调用栈**：`backtrace()` + `backtrace_symbols()`（配合 `gcc -g -rdynamic` 效果更完整）。
   - **地址转源码行号**：

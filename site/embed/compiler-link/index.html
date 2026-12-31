@@ -1,0 +1,2002 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../../coding/pycode/">
+      
+      
+        <link rel="next" href="../../toolbox/toolbox/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Embed - Lozenge</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#compiler-link" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Lozenge" class="md-header__button md-logo" aria-label="Lozenge" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Lozenge
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Embed
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Lozenge" class="md-nav__button md-logo" aria-label="Lozenge" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Lozenge
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    编程
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    编程
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coding/pycode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embed
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embed
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.编译器与交叉编译
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="I.编译器与交叉编译">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 编译基础流程
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 主流编译器
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 主流编译器">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gccgnu-compiler-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GCC（GNU Compiler Collection）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clang
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#msvcmicrosoft-visual-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MSVC（Microsoft Visual C++）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-windows-gcc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Windows 下 GCC 运行环境
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Windows 下 GCC 运行环境">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mingw-mingw-w64" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MinGW / MinGW-w64
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cygwin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cygwin
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-posix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. POSIX
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 嵌入式其他常用编译器
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-ide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 编辑器、编译器、IDE 的区别
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. 编辑器、编译器、IDE 的区别">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编辑器（Editor）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编译器（Compiler）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ideintegrated-development-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IDE（Integrated Development Environment，集成开发环境）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        完整流程
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 核心概念区分
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. C库
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II. C库">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-c-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 先有 C 编译器，后有 C 标准库
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-c-glibc-newlib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. C 标准库实现：glibc 与 newlib
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III. C 编译完整四阶段
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="III. C 编译完整四阶段">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 全链路总览
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-att-vs-intel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 汇编语法对比（AT&amp;T vs Intel）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iv-build-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV. 构建系统build system
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IV. 构建系统build system">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-make-makefile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. make 与 Makefile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-autoconf-automakeunix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. autoconf + automake（Unix 传统路线）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-cmake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. CMake（现代跨平台方案）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v-hex-bin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V. hex 与 bin 固件文件详解
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="V. hex 与 bin 固件文件详解">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-arm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 固件生成方法（基于 ARM 工具链）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 固件生成方法（基于 ARM 工具链）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-fromelf-mdk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. 命令行生成（fromelf 工具，MDK 自带）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-mdk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. MDK 工程自动生成
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../toolbox/toolbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ToolBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I.编译器与交叉编译
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="I.编译器与交叉编译">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 编译基础流程
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 主流编译器
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 主流编译器">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gccgnu-compiler-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GCC（GNU Compiler Collection）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clang
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#msvcmicrosoft-visual-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MSVC（Microsoft Visual C++）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-windows-gcc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Windows 下 GCC 运行环境
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Windows 下 GCC 运行环境">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mingw-mingw-w64" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MinGW / MinGW-w64
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cygwin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cygwin
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-posix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. POSIX
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 嵌入式其他常用编译器
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-ide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 编辑器、编译器、IDE 的区别
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. 编辑器、编译器、IDE 的区别">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编辑器（Editor）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compiler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编译器（Compiler）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ideintegrated-development-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IDE（Integrated Development Environment，集成开发环境）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        完整流程
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 核心概念区分
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        II. C库
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="II. C库">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-c-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 先有 C 编译器，后有 C 标准库
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-c-glibc-newlib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. C 标准库实现：glibc 与 newlib
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III. C 编译完整四阶段
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="III. C 编译完整四阶段">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 全链路总览
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-att-vs-intel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 汇编语法对比（AT&amp;T vs Intel）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iv-build-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IV. 构建系统build system
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IV. 构建系统build system">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-make-makefile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. make 与 Makefile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-autoconf-automakeunix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. autoconf + automake（Unix 传统路线）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-cmake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. CMake（现代跨平台方案）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v-hex-bin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V. hex 与 bin 固件文件详解
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="V. hex 与 bin 固件文件详解">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-arm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 固件生成方法（基于 ARM 工具链）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 固件生成方法（基于 ARM 工具链）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-fromelf-mdk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. 命令行生成（fromelf 工具，MDK 自带）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-mdk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. MDK 工程自动生成
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="compiler-link">compiler-link<a class="headerlink" href="#compiler-link" title="Permanent link">&para;</a></h1>
+<h2 id="i">I.编译器与交叉编译<a class="headerlink" href="#i" title="Permanent link">&para;</a></h2>
+<h3 id="1">1.  编译基础流程<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>源码 → <strong>预处理 → 编译 → 汇编 → 链接</strong> → 可执行文件</p>
+<ol>
+<li>预处理：展开宏、引入头文件、删除注释（输出 <code>.i</code>）</li>
+<li>编译：C/C++ 代码翻译为汇编代码（输出 <code>.s</code>）</li>
+<li>汇编：汇编代码转为目标文件（输出 <code>.o</code>）</li>
+<li>链接：多个目标文件 + 库文件合并，生成 elf /hex/bin</li>
+</ol>
+<h3 id="2">2. 主流编译器<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p><img alt="" src="../../assets/img/clanggcc.jpg" /></p>
+<h4 id="gccgnu-compiler-collection">GCC（GNU Compiler Collection）<a class="headerlink" href="#gccgnu-compiler-collection" title="Permanent link">&para;</a></h4>
+<ul>
+<li>支持语言：C / C++ / Obj-C / Fortran / Ada / Go / D</li>
+<li>原生平台：Linux / Unix</li>
+<li>嵌入式重点：<code>arm-none-eabi-gcc</code>（ARM 裸机交叉编译器，STM32、ESP32 通用）</li>
+</ul>
+<h4 id="clang">Clang<a class="headerlink" href="#clang" title="Permanent link">&para;</a></h4>
+<ul>
+<li>LLVM 项目的 C 家族前端</li>
+<li>支持：C、C++、ObjC、OpenCL、CUDA</li>
+<li>原生平台：macOS，Linux / Windows 均可部署</li>
+<li>特点：报错提示清晰友好，也存在 ARM 交叉编译版本</li>
+</ul>
+<h4 id="msvcmicrosoft-visual-c">MSVC（Microsoft Visual C++）<a class="headerlink" href="#msvcmicrosoft-visual-c" title="Permanent link">&para;</a></h4>
+<ul>
+<li>微软官方编译器，搭配 Visual Studio</li>
+<li>适用场景：Windows 上位机程序开发</li>
+<li>备注：MCU 嵌入式开发很少直接使用</li>
+</ul>
+<h3 id="3-windows-gcc">3. Windows 下 GCC 运行环境<a class="headerlink" href="#3-windows-gcc" title="Permanent link">&para;</a></h3>
+<h4 id="mingw-mingw-w64">MinGW / MinGW-w64<a class="headerlink" href="#mingw-mingw-w64" title="Permanent link">&para;</a></h4>
+<ul>
+<li>全称：Minimalist GNU for Windows</li>
+<li>特点：Windows 原生 GCC，编译输出独立 exe，<strong>没有 POSIX 模拟层，不依赖额外 dll</strong></li>
+<li>推荐：MinGW-w64（支持 64 位，淘汰旧版 MinGW）</li>
+<li>用途：编译上位机小工具</li>
+</ul>
+<h4 id="cygwin">Cygwin<a class="headerlink" href="#cygwin" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Windows 上的类 Unix 环境，自带全套 GNU 工具（bash、make、grep、gcc）</li>
+<li>依赖：<code>cygwin1.dll</code>，用来模拟 POSIX API</li>
+<li>缺点：编译出来的程序必须携带该 dll，无法直接裸跑在 Windows</li>
+</ul>
+<h3 id="4-posix">4. POSIX<a class="headerlink" href="#4-posix" title="Permanent link">&para;</a></h3>
+<ul>
+<li>全称：Portable Operating System Interface，可移植操作系统接口</li>
+<li>定义了一套标准系统 API：进程、socket、文件 IO 等</li>
+<li>遵循：Linux、macOS、Cygwin</li>
+<li>不遵循：Windows 原生 API</li>
+</ul>
+<h3 id="5">5. 嵌入式其他常用编译器<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>riscv64-unknown-elf-gcc</code>：RISC-V 架构 MCU 交叉编译器</li>
+<li>IAR ICCARM：闭源商业编译器，大量工业项目使用</li>
+<li>Keil ARMCC（armcc）：MDK 旧版编译器；新版 MDK 同时支持 <code>arm-none-eabi-gcc</code></li>
+</ul>
+<h3 id="6-ide">6.  编辑器、编译器、IDE 的区别<a class="headerlink" href="#6-ide" title="Permanent link">&para;</a></h3>
+<h4 id="editor">编辑器（Editor）<a class="headerlink" href="#editor" title="Permanent link">&para;</a></h4>
+<p>仅用于编写、修改、保存源代码的文本工具，<strong>本身不具备编译能力</strong>。</p>
+<blockquote>
+<p>示例：VS Code、Vim、Notepad++、Source Insight</p>
+<p>💡 Source Insight 重点说明：主打代码阅读、符号跳转、全局检索，适合看大型嵌入式工程源码；自带简易语法解析，但<strong>没有内置编译器、不能编译下载</strong>，归类为增强型代码编辑器。</p>
+</blockquote>
+<h4 id="compiler">编译器（Compiler）<a class="headerlink" href="#compiler" title="Permanent link">&para;</a></h4>
+<p>翻译工具，把高级语言源码转换成芯片可以识别的机器代码。</p>
+<blockquote>
+<p>示例：ARM GCC、ARMCC、Clang
+链路：源代码 → 编译器 → 目标文件 / 固件</p>
+</blockquote>
+<h4 id="ideintegrated-development-environment">IDE（Integrated Development Environment，集成开发环境）<a class="headerlink" href="#ideintegrated-development-environment" title="Permanent link">&para;</a></h4>
+<p>一体化开发软件，集成 <strong>编辑器 + 编译器 + 调试器 + 工程管理</strong> 等全套组件。</p>
+<blockquote>
+<p>示例：Keil MDK、STM32CubeIDE、Visual Studio、Code::Blocks、Qt Creator</p>
+</blockquote>
+<h4 id="_1">完整流程<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h4>
+<p>人（思想） → 编辑器编写代码(.c/.h) → 编译器翻译 → 可执行固件 → 调试器下载、运行</p>
+<h3 id="7">7. 核心概念区分<a class="headerlink" href="#7" title="Permanent link">&para;</a></h3>
+<ul>
+<li>主机编译器</li>
+</ul>
+<p>：编译出来的程序跑在当前电脑（x86）</p>
+<blockquote>
+<p>gcc、clang、msvc、mingw</p>
+</blockquote>
+<ul>
+<li>交叉编译器</li>
+</ul>
+<p>：在 PC 上编译，程序最终跑在 MCU 芯片上</p>
+<blockquote>
+<p>arm-none-eabi-gcc、riscv gcc</p>
+</blockquote>
+<h2 id="ii-c">II. C库<a class="headerlink" href="#ii-c" title="Permanent link">&para;</a></h2>
+<h3 id="1-c-c">1. 先有 C 编译器，后有 C 标准库<a class="headerlink" href="#1-c-c" title="Permanent link">&para;</a></h3>
+<p>极简时间线</p>
+<ol>
+<li>先出 C 语言 &amp; 编译器</li>
+<li>1970 年代初，Dennis Ritchie 在贝尔实验室发明 C 语言</li>
+<li>最早只有编译器，用来写 Unix 内核</li>
+<li>当时没有统一的标准库，大家自己写函数用</li>
+<li>后出 C 标准库</li>
+<li>1978 年《C 程序设计语言》（K&amp;R C）出现，第一次整理出一套常用函数</li>
+<li>1989 年 ANSI C（C89） 正式标准化</li>
+<li>这时才把：</li>
+<li>stdio.h </li>
+<li>stdlib.h </li>
+<li>string.h </li>
+<li>math.h 
+等定为官方标准库</li>
+</ol>
+<h3 id="2-c-glibc-newlib">2. C 标准库实现：glibc 与 newlib<a class="headerlink" href="#2-c-glibc-newlib" title="Permanent link">&para;</a></h3>
+<p>二者都是 <strong>C 标准库（libc）</strong> 的具体实现，提供 <code>printf</code>/<code>malloc</code>/<code>strcpy</code> 等标准 C 函数，但定位和适用场景完全割裂。</p>
+<ul>
+<li>glibc（GNU C Library）</li>
+<li>定位：桌面 / 服务器 Linux 系统的主流标准库，GNU 项目核心组件</li>
+<li>特点：功能最全、严格遵循 POSIX 标准，完整支持多线程、动态链接、本地化、错误处理等特性</li>
+<li>适用场景：PC、服务器、带 MMU 的高端嵌入式 Linux</li>
+<li>局限：体积大、运行开销高，无法在无操作系统的裸机上运行</li>
+<li>newlib</li>
+<li>定位：面向嵌入式系统的轻量级 C 标准库</li>
+<li>特点：高度可裁剪、体积极小、系统依赖极少，只需要实现少数底层桩函数（如 <code>_exit</code>/<code>read</code>/<code>write</code>/<code>sbrk</code>）就能移植到裸机或 RTOS</li>
+<li>适用场景：MCU 裸机开发、FreeRTOS 等小型 RTOS、资源受限的低功耗嵌入式设备</li>
+<li>补充：同赛道还有 <code>musl libc</code>（面向嵌入式 Linux），但裸机开发领域 newlib 是绝对主流</li>
+</ul>
+<hr />
+<h2 id="iii-c">III. C 编译完整四阶段<a class="headerlink" href="#iii-c" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">阶段</th>
+<th style="text-align: left;">输入</th>
+<th style="text-align: left;">核心操作</th>
+<th style="text-align: left;">输出文件</th>
+<th style="text-align: left;">GCC 命令</th>
+<th style="text-align: left;">底层工具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">预处理 Preprocessing</td>
+<td style="text-align: left;"><code>.c</code> 源文件</td>
+<td style="text-align: left;">展开头文件<code>#include</code>、替换宏<code>#define</code>、删除注释、处理条件编译</td>
+<td style="text-align: left;"><code>.i</code> 预处理后的 C 文件</td>
+<td style="text-align: left;"><code>gcc -E test.c -o test.i</code></td>
+<td style="text-align: left;">cpp（C 预处理器）</td>
+</tr>
+<tr>
+<td style="text-align: left;">编译 Compilation</td>
+<td style="text-align: left;"><code>.i</code> 文件</td>
+<td style="text-align: left;">词法 / 语法 / 语义分析、代码优化，生成汇编指令</td>
+<td style="text-align: left;"><code>.s</code> 汇编代码文件assembley</td>
+<td style="text-align: left;"><code>gcc -S test.i -o test.s</code></td>
+<td style="text-align: left;">cc1（GCC 编译前端）</td>
+</tr>
+<tr>
+<td style="text-align: left;">汇编 Assembly</td>
+<td style="text-align: left;"><code>.s</code> 文件</td>
+<td style="text-align: left;">将汇编指令翻译成机器码，生成可重定位目标文件</td>
+<td style="text-align: left;"><code>.o</code> 二进制目标文件</td>
+<td style="text-align: left;"><code>gcc -c test.s -o test.o</code></td>
+<td style="text-align: left;">as（GNU 汇编器）</td>
+</tr>
+<tr>
+<td style="text-align: left;">链接 Linking</td>
+<td style="text-align: left;">多个<code>.o</code> + 库文件<code>.a</code>/<code>.so</code></td>
+<td style="text-align: left;">合并段、解析符号、重定位内存地址、绑定库函数</td>
+<td style="text-align: left;">可执行文件（ELF/EXE 等）</td>
+<td style="text-align: left;"><code>gcc test.o -o test</code></td>
+<td style="text-align: left;">ld（GNU 链接器）</td>
+</tr>
+</tbody>
+</table>
+<p>补充说明：</p>
+<ol>
+<li>日常使用的 <code>gcc test.c -o test</code> 是一次性走完四步，内部自动调用 <code>cpp → cc1 → as → ld</code> 全套工具链。</li>
+<li><code>.o</code> 目标文件只有函数和数据的二进制机器码，没有最终内存地址，必须由链接器完成地址重定位。</li>
+<li>库分两类：静态库<code>.a</code>在链接时直接打包进可执行文件；动态库<code>.so</code>在程序运行时才加载。</li>
+</ol>
+<h3 id="1_1">1. 全链路总览<a class="headerlink" href="#1_1" title="Permanent link">&para;</a></h3>
+<p>Plaintext</p>
+<pre><code>*.c / *.h
+  │  ① 预处理 (gcc -E)         → *.i
+  ▼
+*.i
+  │  ② 编译 (gcc -S)           → *.s
+  ▼
+*.s
+  │  ③ 汇编 (gcc -c)           → *.o
+  ▼
+*.o (+ 静态/动态库)
+  │  ④ 链接 (ld / gcc 自动调用)  → 可执行文件 (ELF / PE)
+  ▼
+运行前：装载器 (OS Loader / ld.so) 映射内存并启动执行
+</code></pre>
+<table>
+<thead>
+<tr>
+<th><strong>阶段</strong></th>
+<th><strong>命令/组件</strong></th>
+<th><strong>输入 → 输出</strong></th>
+<th><strong>核心职责与备注</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>预处理</strong></td>
+<td><code>gcc -E</code></td>
+<td><code>*.c</code> → <code>*.i</code></td>
+<td>文本级处理：展开 <code>#include</code>、替换/展开 <code>#define</code> 宏、处理条件编译（<code>#if</code>、<code>#ifdef</code> 等）及简单宏算术。</td>
+</tr>
+<tr>
+<td><strong>编译</strong></td>
+<td><code>gcc -S</code></td>
+<td><code>*.i</code> → <code>*.s</code></td>
+<td>词法/语法/语义分析、优化并生成目标架构汇编。</td>
+</tr>
+<tr>
+<td><strong>汇编</strong></td>
+<td><code>gcc -c</code></td>
+<td><code>*.s</code> → <code>*.o</code></td>
+<td>将汇编助记符翻译为机器码目标文件，保留符号表与重定位信息。</td>
+</tr>
+<tr>
+<td><strong>链接</strong></td>
+<td><code>ld</code>（通常由 <code>gcc</code> 调用）</td>
+<td><code>*.o</code> + 库 → 可执行文件</td>
+<td>合并段、解析跨文件符号引用、在库中补齐未解析符号、分配地址与重定位。</td>
+</tr>
+<tr>
+<td><strong>装载</strong></td>
+<td>OS Loader / <code>ld.so</code></td>
+<td>磁盘镜像 → 内存布局</td>
+<td>映射代码/数据段、处理动态链接/重定位、建立栈并跳转到入口点（非静态编译阶段）。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-att-vs-intel">2. 汇编语法对比（AT&amp;T vs Intel）<a class="headerlink" href="#2-att-vs-intel" title="Permanent link">&para;</a></h3>
+<p>Linux 下 GCC与 <code>objdump</code> 默认输出 <strong>AT&amp;T</strong> 格式；切换 <strong>Intel</strong> 格式可显式指定：</p>
+<ul>
+<li>编译输出：<code>gcc -S -masm=intel foo.c -o foo.s</code></li>
+<li>反汇编：<code>objdump -d -M intel foo.o</code></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th><strong>维度</strong></th>
+<th><strong>AT&amp;T（GNU 默认）</strong></th>
+<th><strong>Intel</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>操作数顺序</strong></td>
+<td><code>指令 源, 目的</code>（如 <code>movl %eax, %ebx</code>）</td>
+<td><code>指令 目的, 源</code>（如 <code>mov ebx, eax</code>）</td>
+</tr>
+<tr>
+<td><strong>寄存器前缀</strong></td>
+<td><code>%</code>（如 <code>%rax</code>、<code>%rsp</code>）</td>
+<td>无（如 <code>rax</code>、<code>rsp</code>）</td>
+</tr>
+<tr>
+<td><strong>立即数前缀</strong></td>
+<td><code>$</code>（如 <code>$0x10</code>）</td>
+<td>无（如 <code>0x10</code>、<code>16</code>）</td>
+</tr>
+<tr>
+<td><strong>内存寻址</strong></td>
+<td><code>disp(base, index, scale)</code></td>
+<td><code>[base + index*scale + disp]</code></td>
+</tr>
+<tr>
+<td><strong>位宽标注</strong></td>
+<td>常见后缀 <code>b</code> / <code>w</code> / <code>l</code> / <code>q</code></td>
+<td>常见 <code>BYTE/WORD/DWORD/QWORD PTR</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="iv-build-system">IV. 构建系统build system<a class="headerlink" href="#iv-build-system" title="Permanent link">&para;</a></h2>
+<p>核心逻辑：<strong>make 是执行构建的工具，cmake 和 autoconf 是「生成 Makefile 的工具」</strong>，属于更高一层的构建配置系统。</p>
+<h3 id="1-make-makefile">1. make 与 Makefile<a class="headerlink" href="#1-make-makefile" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Makefile 中定义每个文件的编译依赖、编译命令、链接规则</li>
+<li>make 工具读取 Makefile，根据依赖关系做增量编译，只重新编译改动过的文件</li>
+<li>局限：手写 Makefile 工作量大，跨平台兼容性差，大型项目维护困难</li>
+</ul>
+<h3 id="2-autoconf-automakeunix">2. autoconf + automake（Unix 传统路线）<a class="headerlink" href="#2-autoconf-automakeunix" title="Permanent link">&para;</a></h3>
+<ul>
+<li>不直接生成 Makefile，而是先生成 <code>configure</code> 配置脚本</li>
+<li>完整流程：<code>configure.ac</code> → autoconf 生成 configure 脚本 → 运行 configure 检测系统环境 → 最终生成 Makefile</li>
+<li>特点：Unix/Linux 生态经典方案，兼容性极强，但配置语法复杂、学习门槛高，新项目已很少使用</li>
+</ul>
+<h3 id="3-cmake">3. CMake（现代跨平台方案）<a class="headerlink" href="#3-cmake" title="Permanent link">&para;</a></h3>
+<ul>
+<li>用 <code>CMakeLists.txt</code> 编写构建规则</li>
+<li>完整流程：<code>CMakeLists.txt</code> → cmake 生成对应平台的构建文件（Linux 生成 Makefile、Windows 生成 VS 工程、也可生成 Ninja）</li>
+<li>特点：跨平台、语法简洁、支持现代构建特性，是当前 C/C++/ 嵌入式项目的主流构建系统</li>
+</ul>
+<h2 id="v-hex-bin">V. hex 与 bin 固件文件详解<a class="headerlink" href="#v-hex-bin" title="Permanent link">&para;</a></h2>
+<p>二者都是嵌入式 MCU 开发中最常用的烧录固件格式，承载的机器码核心内容完全一致，核心区别在于<strong>是否携带地址、校验等元信息</strong>，以及封装形式不同。</p>
+<hr />
+<h3 id="1-arm">1. 固件生成方法（基于 ARM 工具链）<a class="headerlink" href="#1-arm" title="Permanent link">&para;</a></h3>
+<p>编译链接的直接产物是 <code>.axf</code>（MDK/ARMCC）或 <code>.elf</code>（GCC 工具链）文件，它包含完整的代码、数据、符号表、调试信息；hex 和 bin 都是从这个文件中提取生成的。</p>
+<h4 id="11-fromelf-mdk">1.1. 命令行生成（fromelf 工具，MDK 自带）<a class="headerlink" href="#11-fromelf-mdk" title="Permanent link">&para;</a></h4>
+<p>fromelf 是 ARM 官方配套的 elf 文件解析工具，MDK 安装后可直接在命令行调用：</p>
+<ul>
+<li>生成纯二进制 bin 文件：</li>
+</ul>
+<pre><code>fromelf --bin --output 目标文件名.bin 源文件.axf
+</code></pre>
+<ul>
+<li>生成反汇编代码（查看对应机器码的汇编指令）：</li>
+</ul>
+<pre><code>fromelf -c 源文件.axf
+</code></pre>
+<h4 id="12-mdk">1.2. MDK 工程自动生成<a class="headerlink" href="#12-mdk" title="Permanent link">&para;</a></h4>
+<ul>
+<li>hex 文件：工程选项 → <code>Output</code> 标签页 → 勾选 <code>Create HEX File</code>，编译后自动生成</li>
+<li>bin 文件：工程选项 → <code>User</code> 标签页 → 在 <code>After Build</code> 中添加上面的 fromelf 命令，编译完成后自动执行生成</li>
+</ul>
+<blockquote>
+<p>补充：GCC 工具链用 <code>arm-none-eabi-objcopy</code> 完成同样的转换：</p>
+<p>```</p>
+<h1 id="bin">生成bin<a class="headerlink" href="#bin" title="Permanent link">&para;</a></h1>
+<p>arm-none-eabi-objcopy -O binary firmware.elf firmware.bin</p>
+<h1 id="hex">生成hex<a class="headerlink" href="#hex" title="Permanent link">&para;</a></h1>
+<p>arm-none-eabi-objcopy -O ihex firmware.elf firmware.hex
+```</p>
+</blockquote>
+<hr />
+<h3 id="2-intel-hex">2. Intel HEX 文件格式<a class="headerlink" href="#2-intel-hex" title="Permanent link">&para;</a></h3>
+<p>hex 是<strong>带地址信息的 ASCII 文本格式</strong>，可以直接用记事本打开，每一行是一条独立的记录，遵循标准 Intel HEX 规范。</p>
+<h4 id="21">2.1.  单行记录结构<a class="headerlink" href="#21" title="Permanent link">&para;</a></h4>
+<p>每一行格式固定为：</p>
+<pre><code>: + 数据字节数 + 起始地址(低16位) + 记录类型 + 数据域 + 校验和
+</code></pre>
+<ul>
+<li>开头固定为冒号 <code>:</code></li>
+<li>所有数值都是十六进制 ASCII 字符</li>
+</ul>
+<h4 id="22">2.2  标准记录类型<a class="headerlink" href="#22" title="Permanent link">&para;</a></h4>
+<p>标准 Intel HEX 的 6 种记录类型如下：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">类型码</th>
+<th style="text-align: left;">含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">0x00</td>
+<td style="text-align: left;">数据记录：承载实际的固件机器码数据</td>
+</tr>
+<tr>
+<td style="text-align: left;">0x01</td>
+<td style="text-align: left;">文件结束记录：标记整个 hex 文件结束</td>
+</tr>
+<tr>
+<td style="text-align: left;">0x02</td>
+<td style="text-align: left;">扩展段地址记录：提供地址的高段基址</td>
+</tr>
+<tr>
+<td style="text-align: left;">0x03</td>
+<td style="text-align: left;">开始段地址记录：指定程序启动的段地址</td>
+</tr>
+<tr>
+<td style="text-align: left;">0x04</td>
+<td style="text-align: left;">扩展线性地址记录：提供 32 位地址的高 16 位</td>
+</tr>
+<tr>
+<td style="text-align: left;">0x05</td>
+<td style="text-align: left;">开始线性地址记录：指定 32 位的程序启动地址</td>
+</tr>
+</tbody>
+</table>
+<h4 id="23-stm32">2.3.  STM32 下的实际对应<a class="headerlink" href="#23-stm32" title="Permanent link">&para;</a></h4>
+<p>以 STM32 Cortex-M 系列为例：</p>
+<p><img alt="" src="../../assets/img/hex1.jpg" /></p>
+<ul>
+<li>
+<p>Flash 起始地址固定为 <code>0x08000000</code>，hex 文件会先用 <code>0x04</code> 类型记录给出地址高 16 位 <code>0x0800</code>，后续数据记录只携带低 16 位地址，拼接后形成完整的 32 位物理地址。</p>
+</li>
+<li>
+<p>Cortex-M 内核采用</p>
+</li>
+</ul>
+<p>小端存储模式</p>
+<p>（低字节存低地址），复位向量表的前两个字是固定结构：</p>
+<ul>
+<li>地址<code>0x08000000</code>：值 <code>0x20000660</code> → 系统复位后的 MSP（主堆栈指针）初始值，指向 RAM 区域；Cortex-M 堆栈向低地址方向增长。</li>
+<li>地址<code>0x08000004</code>：值 <code>0x080001B1</code> → 复位中断服务函数 <code>Reset_Handler</code> 的入口地址；最低位为 1 是因为 Cortex-M 只支持 Thumb 指令集，用地址最低位标记 Thumb 状态，实际跳转时会自动忽略该位。</li>
+</ul>
+<p>烧录时，烧录器会按照 hex 里的地址信息，把对应数据写入 Flash 的对应位置。</p>
+<hr />
+<h3 id="3-bin">3. BIN 文件格式<a class="headerlink" href="#3-bin" title="Permanent link">&para;</a></h3>
+<p>bin 是<strong>纯二进制镜像文件</strong>，内容和写入 Flash 的原始数据完全一致，没有任何额外标记。</p>
+<p><img alt="" src="../../assets/img/hex2.jpg" /></p>
+<h5 id="31">3.1. 核心特点<a class="headerlink" href="#31" title="Permanent link">&para;</a></h5>
+<ul>
+<li>只有连续的机器码二进制数据，<strong>不携带地址、校验、结构标记</strong>等任何元信息</li>
+<li>普通文本编辑器打开为乱码，需要用 WinHex、HxD 等十六进制编辑器查看</li>
+<li>文件大小 = 固件实际占用的 Flash 体积，没有冗余</li>
+</ul>
+<h5 id="32">3.2. 关键注意点<a class="headerlink" href="#32" title="Permanent link">&para;</a></h5>
+<p>因为 bin 文件本身没有地址信息，<strong>烧录时必须手动指定烧录起始地址</strong>。比如 STM32 烧录 bin 文件，必须指定从 <code>0x08000000</code> 开始写入，否则会烧错地址导致程序无法运行。</p>
+<hr />
+<h3 id="4-hex-bin">4. hex 与 bin 核心对比<a class="headerlink" href="#4-hex-bin" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">对比维度</th>
+<th style="text-align: left;">Intel HEX</th>
+<th style="text-align: left;">BIN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">文件本质</td>
+<td style="text-align: left;">ASCII 文本文件</td>
+<td style="text-align: left;">纯二进制文件</td>
+</tr>
+<tr>
+<td style="text-align: left;">可读性</td>
+<td style="text-align: left;">记事本可直接打开查看</td>
+<td style="text-align: left;">需十六进制编辑器</td>
+</tr>
+<tr>
+<td style="text-align: left;">地址信息</td>
+<td style="text-align: left;">自带完整地址，每段数据对应明确地址</td>
+<td style="text-align: left;">无地址信息，仅连续二进制流</td>
+</tr>
+<tr>
+<td style="text-align: left;">校验能力</td>
+<td style="text-align: left;">每行带校验和，可检测传输 / 读取错误</td>
+<td style="text-align: left;">无内置校验机制</td>
+</tr>
+<tr>
+<td style="text-align: left;">文件体积</td>
+<td style="text-align: left;">更大（ASCII 编码 + 格式标记）</td>
+<td style="text-align: left;">更小，等于实际固件大小</td>
+</tr>
+<tr>
+<td style="text-align: left;">烧录要求</td>
+<td style="text-align: left;">烧录器自动识别地址，无需额外指定</td>
+<td style="text-align: left;">必须手动指定烧录起始地址</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="axfelf">补充：和 axf/elf 文件的关系<a class="headerlink" href="#axfelf" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>.axf</code> / <code>.elf</code> 是编译链接的<strong>原始产物</strong>，包含代码、数据、符号表、调试信息、行号映射等完整信息，用于调试、反汇编、固件提取。</li>
+</ul>
+<p><img alt="" src="../../assets/img/elf.jpg" /></p>
+<ul>
+<li>hex 和 bin 都是从 axf/elf 中提取出的<strong>纯固件镜像</strong>，去掉了调试和符号信息，只保留可执行的机器码和数据，用于量产烧录。</li>
+</ul>
+<h2 id="vi-cc">VI.  C/C++ 构建系统速查<a class="headerlink" href="#vi-cc" title="Permanent link">&para;</a></h2>
+<h3 id="_2">体系总览与演进<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th><strong>体系</strong></th>
+<th><strong>核心定位</strong></th>
+<th><strong>典型输入</strong></th>
+<th><strong>中间/派生产物</strong></th>
+<th><strong>底层执行器</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kconfig / Kbuild</strong></td>
+<td>内核与固件强裁剪</td>
+<td><code>Kconfig</code>、<code>.config</code>、<code>Kbuild</code></td>
+<td><code>auto.conf</code>、<code>autoconf.h</code>、<code>Makefile</code></td>
+<td><code>make</code> + <code>gcc</code>/<code>ld</code></td>
+</tr>
+<tr>
+<td><strong>Autotools</strong></td>
+<td>传统 GNU 跨机器打包</td>
+<td><code>configure.ac</code>、<code>Makefile.am</code></td>
+<td><code>configure</code>、<code>Makefile.in</code>、<code>Makefile</code>、<code>config.h</code></td>
+<td><code>make</code></td>
+</tr>
+<tr>
+<td><strong>CMake</strong></td>
+<td>跨平台/多 IDE 元构建</td>
+<td><code>CMakeLists.txt</code></td>
+<td><code>Makefile</code> / <code>Ninja</code> / IDE 工程</td>
+<td><code>make</code> / <code>ninja</code> / IDE</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>边界提醒：三者通常是独立体系，不要把 Kconfig 直接串进 Autotools/CMake 的自动生成链；若在 SDK/CMake 中复用 Kconfig，通常由外部脚本把 <code>.config</code> 转成头文件后再接入。</p>
+</blockquote>
+<h3 id="1-kconfig-kbuild">1. Kconfig / Kbuild 体系（内核与固件开关派）<a class="headerlink" href="#1-kconfig-kbuild" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p><strong>演进背景</strong>：2000s 起内核选项动辄上万，把“选开关（<code>.config</code>）”与“挑文件编译（<code>Makefile</code>/<code>Kbuild</code>）”拆分。</p>
+</li>
+<li>
+<p><strong>5 步流程</strong>：</p>
+</li>
+<li>
+<p><strong>定义选项（<code>Kconfig</code>）</strong>：静态规则，日常切板子一般不改。</p>
+</li>
+<li><strong>选配置（<code>.config</code>）</strong>：通过 <code>make defconfig</code>、<code>make menuconfig</code>、<code>make olddefconfig</code> 生成 <code>CONFIG_*</code>。</li>
+<li><strong>同步派生文件</strong>：生成 <code>auto.conf</code>（供 <code>Makefile</code>/Kbuild 读取）与 <code>autoconf.h</code>（供 C 源码 <code>#include</code>）。</li>
+</ul>
+<p><img alt="" src="../../assets/img/autoconf.jpg" /></p>
+<ol>
+<li><strong>按配置编代码</strong>：顶层 <code>Makefile</code> 引入 <code>auto.conf</code>，递归子目录 <code>Kbuild</code>/<code>Makefile</code>，按 <code>obj-$(CONFIG_FOO) += foo.o</code> 挑文件与打宏。</li>
+<li>
+<p><strong>链接与封装</strong>：<code>.o</code>/<code>.a</code> → 链接镜像（如 <code>vmlinux</code>）→ 按需压缩或封装（如 <code>zImage</code>/<code>uImage</code>）。</p>
+</li>
+<li>
+<p><strong>Kconfig 语法要点</strong>：</p>
+</li>
+<li>
+<p><code>menuconfig</code> 是 <code>Makefile</code> target，读取 <code>Kconfig</code> 生成菜单，结果落入 <code>.config</code>。</p>
+</li>
+<li><strong>基础条目</strong>：<code>config &lt;SYM&gt;</code>（<code>bool</code>/<code>tristate</code>/<code>int</code>/<code>hex</code>/<code>string</code>）、<code>default &lt;EXPR&gt;</code>、<code>help</code>（标准 Linux 用 <code>help</code>；<code>help_cht</code>/<code>help_chs</code> 多为 SDK 扩展）。</li>
+<li><strong>分组与条件</strong>：<code>choice ... endchoice</code>、<code>menu ... endmenu</code>、<code>if ... endif</code>、<code>comment "&lt;TEXT&gt;"</code>。</li>
+<li><strong>依赖与引入</strong>：<code>depends on &lt;EXPR&gt;</code>（驱动开关优先）、<code>select &lt;SYM&gt;</code>（反向强拉，不检目标 <code>depends on</code>，易出隐蔽依赖/循环）、<code>source "&lt;PATH&gt;"</code>（优先相对路径或显式导出变量）。</li>
+</ol>
+<h3 id="2-autotools-gnu">2. Autotools 体系（GNU 打包派）<a class="headerlink" href="#2-autotools-gnu" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>演进背景</strong>：1976 年 <code>make</code> + <code>Makefile</code> 起步；1990s Unix 厂商环境差异大，用 M4 宏展开生成可移植 <code>configure</code> 与 <code>Makefile</code>。</li>
+<li><strong>最小工程结构</strong>：源码（如 <code>hello.c</code>）、<code>configure.ac</code>、<code>Makefile.am</code>。</li>
+<li><strong>生成与构建链路</strong>：</li>
+<li>一键重生成：<code>autoreconf --verbose --install --force</code>（常用 <code>autoreconf -vif</code>）。</li>
+<li>分步链路：<code>autoscan</code> → <code>aclocal</code>（<code>aclocal.m4</code>）→ <code>autoheader</code>（<code>config.h.in</code>）→ <code>autoconf</code>（<code>configure</code>）→ <code>automake --add-missing</code>（<code>Makefile.in</code>）→ <code>./configure</code>（<code>Makefile</code>、<code>config.h</code>）→ <code>make</code>。</li>
+<li><strong>GNU Make 常用 Target</strong>：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th><strong>类别</strong></th>
+<th><strong>Target</strong></th>
+<th><strong>说明</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>构建</strong></td>
+<td><code>make all</code></td>
+<td>默认目标，构建程序、库与文档。</td>
+</tr>
+<tr>
+<td><strong>测试</strong></td>
+<td><code>make check</code> / <code>make installcheck</code></td>
+<td>运行构建树测试 / 验证已安装产物。</td>
+</tr>
+<tr>
+<td><strong>安装</strong></td>
+<td><code>make install</code> / <code>make install-strip</code></td>
+<td>安装（可配 <code>DESTDIR=...</code>）；<code>install-strip</code> 去符号，排障建议保留。</td>
+</tr>
+<tr>
+<td><strong>卸载</strong></td>
+<td><code>make uninstall</code></td>
+<td>需在原构建树执行，部分项目未实现。</td>
+</tr>
+<tr>
+<td><strong>清理</strong></td>
+<td><code>make clean</code></td>
+<td>清中间/目标文件，保留配置。</td>
+</tr>
+<tr>
+<td></td>
+<td><code>make distclean</code></td>
+<td>额外清 <code>./configure</code> 等配置产物。</td>
+</tr>
+<tr>
+<td></td>
+<td><code>make maintainer-clean</code></td>
+<td>连同生成的模板/脚本一起清，需能重跑 <code>autoreconf</code>。</td>
+</tr>
+<tr>
+<td><strong>打包</strong></td>
+<td><code>make dist</code></td>
+<td>生成发布归档包（常配 <code>make distcheck</code> 做隔离校验）。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-cmake_1">3. CMake 体系（现代跨平台派）<a class="headerlink" href="#3-cmake_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p><strong>演进背景</strong>：2000s–2010s 跨平台、多 IDE、多编译器场景下替代手写 <code>Makefile</code>/Autotools 的元构建层。</p>
+</li>
+<li>
+<p><strong>构建方式</strong>：</p>
+</li>
+<li>
+<p><strong>外部编译（推荐）</strong>：<code>cmake -S . -B build</code>（源码与产物隔离，便于多配置并行与 <code>rm -rf build</code> 清理；<code>CMakeFiles/</code>、<code>CMakeCache.txt</code>、<code>cmake_install.cmake</code> 落在构建目录）。</p>
+</li>
+<li><strong>内部编译（仅临时测试）</strong>：<code>cmake .</code>（产物混入源码，易污染仓库）。</li>
+</ul>
+<p><img alt="" src="../../assets/img/cmake.jpg" /></p>
+<ul>
+<li>
+<p><strong>常用命令</strong>：</p>
+</li>
+<li>
+<p><code>cmake --build build --parallel</code></p>
+</li>
+<li>
+<p><code>cmake --build build --verbose</code></p>
+</li>
+<li>
+<p><strong>基础语法</strong>：</p>
+</li>
+<li>
+<p><code>cmake_minimum_required(VERSION 3.20)</code>（避免过时 <code>2.8</code> 策略警告）</p>
+</li>
+<li><code>project(Demo1 LANGUAGES C CXX VERSION 0.1.0)</code></li>
+<li>注释：<code>#</code> 单行、<code>#[[ ... ]]</code> 块注释。</li>
+</ul>
+<h2 id="vii-gdb">VII. GDB调试<a class="headerlink" href="#vii-gdb" title="Permanent link">&para;</a></h2>
+<p>### 1. 编译期调试与 Sanitizer</p>
+<ul>
+<li><strong>基础调试符号</strong>：<code>gcc -g -O0 -Wall -Wextra prog.c -o prog</code>（<code>-g</code> 生成调试信息，<code>-O0</code> 关闭优化以防变量被优化掉或单步乱跳）。</li>
+<li><strong>现代快速内存/UB 检测</strong>：<code>gcc -g -O1 -fsanitize=address,undefined prog.c -o prog</code>（相比 Valgrind 开销更小，适合日常开发快速定位越界、UAF 和未定义行为）。</li>
+</ul>
+<p>### 2. GDB 核心命令</p>
+<ul>
+<li><strong>启动</strong>：<code>gdb -q ./prog</code>（<code>-q</code> 隐藏版权与启动说明）</li>
+<li><strong>加载/运行</strong>：<code>file ./prog</code>、<code>run [args]</code>、<code>kill</code></li>
+<li><strong>断点管理</strong>：<code>break main</code> / <code>break file.c:42</code>、<code>info breakpoints</code>、<code>disable 1</code>、<code>clear file.c:42</code></li>
+<li><strong>单步与继续</strong>：<code>next</code>（简写 <code>n</code>，不进函数）、<code>step</code>（简写 <code>s</code>，进函数）、<code>continue</code>（简写 <code>c</code>）</li>
+<li><strong>查看状态</strong>：<code>list [n,m]</code>（简写 <code>l</code>）、<code>print expr</code>（简写 <code>p</code>）、<code>display expr</code>、<code>backtrace</code>（简写 <code>bt</code>）</li>
+<li><strong>历史值与连续打印</strong>：<code>$1</code>、<code>$2</code>、<code>$</code>（上一条值）、<code>$$</code>（倒数第二条值）、<code>print *arr@10</code>（连续查看 10 个元素）</li>
+<li><strong>命令钩子与 Shell</strong>：<code>command 1</code>（命中断点后自动执行）、<code>shell ls -la</code>、<code>help breakpoint</code></li>
+</ul>
+<p>### 3. 静态分析与断言</p>
+<ul>
+<li><strong>cxref</strong>：生成 C 源码交叉引用文档。</li>
+<li><strong>cflow</strong>：生成函数调用树（<code>cflow main.c</code>）。</li>
+<li><strong>splint</strong>：静态检查隐患（<code>splint -strict debug0.c</code>）。</li>
+<li><strong>assert.h</strong>：运行时契约检查（<code>assert(ptr != NULL)</code>；发布版定义 <code>NDEBUG</code> 可禁用）。</li>
+</ul>
+<p>### 4. 性能剖析（gprof）</p>
+<p>编译与链接都必须带 <code>-pg</code>：</p>
+<p><code>bash
+  gcc -Wall -pg -O2 TestGprof.c -o TestGprof
+  ./TestGprof                 # 生成 gmon.out
+  gprof -b TestGprof gmon.out &gt; analysis.out</code></p>
+<p>常用过滤参数：<code>-b</code>（精简说明）、<code>-a</code>（忽略 <code>static</code> 函数）、<code>-p</code>（仅 flat profile）、<code>-P</code>（去掉 flat profile）、<code>-q</code>（仅 call graph）、<code>-Q</code>（去掉 call graph）。</p>
+<p>### 5. 内存检测（Valgrind）</p>
+<p>Bash</p>
+<p><code>shell
+  valgrind --leak-check=full --show-leak-kinds=all -v ./checker</code></p>
+<p>相比基础的 <code>--leak-check=yes</code>，<code>full</code> 能更完整地定位泄露来源与越界读写。</p>
+<p>### 6. 运行栈回溯与地址反查（backtrace + addr2line）</p>
+<ul>
+<li><strong>程序内打印调用栈</strong>：<code>backtrace()</code> + <code>backtrace_symbols()</code>（配合 <code>gcc -g -rdynamic</code> 效果更完整）。</li>
+<li><strong>地址转源码行号</strong>：</li>
+</ul>
+<p><code>objdump -d -C a.out | grep -A20 "&lt;main&gt;:"
+  addr2line -e a.out -f -p -s 0x401136</code></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["search.suggest", "search.highlight", "navigation.sections", "navigation.indexes"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

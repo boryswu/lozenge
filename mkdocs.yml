@@ -17,6 +17,11 @@ theme:
       toggle:
         icon: material/brightness-4
         name: 切换浅色模式
+        
+markdown_extensions:
+  - toc:
+      toc_depth: 5
+      permalink: true
 
 nav:
   - 首页: index.md
