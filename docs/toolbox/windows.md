@@ -65,26 +65,26 @@ TPM (受信任的平台模块) 可用于提高电脑的安全性。  它可由 B
 
 ##  对某些文件删除需要SYSTEM权限，使用下面方法可以解决
 ### 1.高级按钮  
-![](../assets/img/winsystem1.jpg)
+![](../assets/img/win-system1.jpg)
 
 ### 2.更改，在框内输入Everyone   
-![](../assets/img/winsystem2.jpg)
+![](../assets/img/win-system2.jpg)
 ### 3.编辑,为Everyone勾选所有权限	
-![](../assets/img/winsystem3.jpg)
+![](../assets/img/win-system3.jpg)
 
 ## windows10录音出现回音与电流滋滋音的解决办法
 
 
 ### 1，双击打开任务栏中的声音符号，打开声音设置
-![](../assets/img/winsy1.jpg)
+![](../assets/img/win-sou1.jpg)
 ### 2，找到录音，双击打开麦克风阵列，
-![](../assets/img/winsy2.jpg)
+![](../assets/img/win-sou2.jpg)
 ### 3，找到侦听一栏，去掉侦听此设备
-![](../assets/img/winsy2.jpg)
+![](../assets/img/win-sou2.jpg)
 ### 4，找到级别一栏，将麦克风加强设置威0.0dB
-![](../assets/img/winsy3.jpg)
+![](../assets/img/win-soul3.jpg)
 ### 5，找到高级一栏，勾选启用音频增强
-![](../assets/img/winsy4.jpg)
+![](../assets/img/win-sou4.jpg)
 
 ## 文件的后缀名
 
@@ -142,18 +142,18 @@ Windows 凭据管理是这样一个过程：操作系统从服务或用户接收
   ### 打开凭据管理器
 
   若要打开凭据管理器，请在任务栏上的搜索框中键入“凭据管理器”，然后选择“凭据管理器控制面板”。 
- ![](../assets/img/win_credit1.jpg)
+ ![](../assets/img/win-credit1.jpg)
 
 ### 选择凭据管理器 
 
 选择“Web 凭据”或“Windows 凭据”以访问要管理的凭据。
-![](../assets/img/win_credit2.jpg)
+![](../assets/img/win-credit2.jpg)
 
 ## windows分区
-![](../assets/img/win_partation.jpg)
-![](../assets/img/win_parti1.jpg)
-![](../assets/img/win_parti2.jpg)
-![](../assets/img/win_partation1.jpg)
+![](../assets/img/win-partation.jpg)
+![](../assets/img/win-partatio2.jpg)
+![](../assets/img/win-partation3.jpg)
+![](../assets/img/win-partation1.jpg)
 
 
 ▶ Primary partition
@@ -185,4 +185,4 @@ By the way, we should mention an important thing: **GPT** disk doesn’t need a 
 
 ## windows reset重新安装
 
-![](../assets/img/Windows-reset.jpg)
+![](../assets/img/win-reset.jpg)
