@@ -346,7 +346,7 @@ bin 是**纯二进制镜像文件**，内容和写入 Flash 的原始数据完�
 
 ------
 
-#### 补充：和 axf/elf 文件的关系
+### 补充：和 axf/elf 文件的关系
 
 - `.axf` / `.elf` 是编译链接的**原始产物**，包含代码、数据、符号表、调试信息、行号映射等完整信息，用于调试、反汇编、固件提取。
 
@@ -433,3 +433,60 @@ bin 是**纯二进制镜像文件**，内容和写入 Flash 的原始数据完�
   - `cmake_minimum_required(VERSION 3.20)`（避免过时 `2.8` 策略警告）
   - `project(Demo1 LANGUAGES C CXX VERSION 0.1.0)`
   - 注释：`#` 单行、`#[[ ... ]]` 块注释。
+
+
+## VII. GDB调试
+
+  ### 1. 编译期调试与 Sanitizer
+
+  * **基础调试符号**：`gcc -g -O0 -Wall -Wextra prog.c -o prog`（`-g` 生成调试信息，`-O0` 关闭优化以防变量被优化掉或单步乱跳）。
+  * **现代快速内存/UB 检测**：`gcc -g -O1 -fsanitize=address,undefined prog.c -o prog`（相比 Valgrind 开销更小，适合日常开发快速定位越界、UAF 和未定义行为）。
+
+  ### 2. GDB 核心命令
+
+  * **启动**：`gdb -q ./prog`（`-q` 隐藏版权与启动说明）
+  * **加载/运行**：`file ./prog`、`run [args]`、`kill`
+  * **断点管理**：`break main` / `break file.c:42`、`info breakpoints`、`disable 1`、`clear file.c:42`
+  * **单步与继续**：`next`（简写 `n`，不进函数）、`step`（简写 `s`，进函数）、`continue`（简写 `c`）
+  * **查看状态**：`list [n,m]`（简写 `l`）、`print expr`（简写 `p`）、`display expr`、`backtrace`（简写 `bt`）
+  * **历史值与连续打印**：`$1`、`$2`、`$`（上一条值）、`$$`（倒数第二条值）、`print *arr@10`（连续查看 10 个元素）
+  * **命令钩子与 Shell**：`command 1`（命中断点后自动执行）、`shell ls -la`、`help breakpoint`
+
+  ### 3. 静态分析与断言
+
+  * **cxref**：生成 C 源码交叉引用文档。
+  * **cflow**：生成函数调用树（`cflow main.c`）。
+  * **splint**：静态检查隐患（`splint -strict debug0.c`）。
+  * **assert.h**：运行时契约检查（`assert(ptr != NULL)`；发布版定义 `NDEBUG` 可禁用）。
+
+  ### 4. 性能剖析（gprof）
+
+  编译与链接都必须带 `-pg`：
+
+  ```bash
+  gcc -Wall -pg -O2 TestGprof.c -o TestGprof
+  ./TestGprof                 # 生成 gmon.out
+  gprof -b TestGprof gmon.out > analysis.out
+  ```
+
+  常用过滤参数：`-b`（精简说明）、`-a`（忽略 `static` 函数）、`-p`（仅 flat profile）、`-P`（去掉 flat profile）、`-q`（仅 call graph）、`-Q`（去掉 call graph）。
+
+  ### 5. 内存检测（Valgrind）
+
+  Bash
+
+  ```shell
+  valgrind --leak-check=full --show-leak-kinds=all -v ./checker
+  ```
+
+  相比基础的 `--leak-check=yes`，`full` 能更完整地定位泄露来源与越界读写。
+
+  ### 6. 运行栈回溯与地址反查（backtrace + addr2line）
+
+  - **程序内打印调用栈**：`backtrace()` + `backtrace_symbols()`（配合 `gcc -g -rdynamic` 效果更完整）。
+  - **地址转源码行号**：
+
+  ```
+  objdump -d -C a.out | grep -A20 "<main>:"
+  addr2line -e a.out -f -p -s 0x401136
+  ```
